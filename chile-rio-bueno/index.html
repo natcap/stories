@@ -839,7 +839,7 @@ body:not(.notes):not(.editing) .stepn,body:not(.notes):not(.editing) .wc{display
     <div class="valhead"><span class="valk">Value of key dependencies in the Río Bueno Basin</span><span class="valtot" id="valTot">US$0M</span></div>
     <svg id="waffle" role="img" aria-label="496 squares, one per million US dollars a year, colored by service"></svg>
     <div class="vallg" id="valLg"></div>
-    <div class="valsrc">One square = US$1 million a year. Source: Chile final report, Table 2. Values count only what people use.</div>
+    <div class="valsrc">One square = USD 1 million a year. Source: Chile final report, Table 2. Values count only what people use.</div>
   </div></div>
   <div class="steps">
     <div class="step" data-s="0"><div class="card">
@@ -1242,7 +1242,7 @@ const FIGS={"bounds":{"w":-73.73896353166987,"e":-71.58925143953935,"n":-39.7970
     const col=Object.fromEntries(SV.map(s=>[s[0],s[3]])), val=Object.fromEntries(SV.map(s=>[s[0],s[2]]));
     const STEPS=[['carbon'],['sediment'],['supply','regulation','purif'],['habitat','rec'],SV.map(s=>s[0])], ALL=STEPS.length-1;
     const totEl=document.getElementById('valTot'); let shown=0, raf;
-    function setTot(v){cancelAnimationFrame(raf); const from=shown, t0=performance.now(); const st=t=>{const q=Math.min(1,(t-t0)/700); shown=from+(v-from)*q; totEl.textContent='US$'+Math.round(shown)+'M'; if(q<1)raf=requestAnimationFrame(st)}; raf=requestAnimationFrame(st)}
+    function setTot(v){cancelAnimationFrame(raf); const from=shown, t0=performance.now(); const st=t=>{const q=Math.min(1,(t-t0)/700); shown=from+(v-from)*q; totEl.textContent='USD '+Math.round(shown)+'M'; if(q<1)raf=requestAnimationFrame(st)}; raf=requestAnimationFrame(st)}
     function set(i){const on=new Set(STEPS[i]), cum=new Set(STEPS.slice(0,i+1).flat());
       sec.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===i));
       rects.forEach(r=>{const s=r.dataset.svc; r.style.fill= (on.has(s)||i===ALL? col[s] : (cum.has(s)? col[s] : 'var(--ph)')); r.style.opacity= i===ALL||on.has(s)?1:(cum.has(s)?.35:1)});
